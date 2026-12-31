@@ -5,10 +5,11 @@ import { clearAttempts, startAttempt } from '../../../server/login-attempts';
 import { readJson, refuse, reply } from '../../../server/reply';
 
 export const POST: APIRoute = async ({ request, cookies, clientAddress }) => {
-  const now = Math.floor(Date.now() / 1000);
   const body = await readJson(request);
   const password = typeof body === 'object' && body !== null && 'password' in body ? String(body.password) : '';
 
+  // Read the clock only now: a body sent slowly would otherwise start the lock in the past.
+  const now = Math.floor(Date.now() / 1000);
   if (!(await startAttempt(clientAddress, now)))
     return refuse('Too many wrong passwords. Wait 15 minutes, then try again.', 429);
   if (!(await samePassword(password, env.ADMIN_PASSWORD)))
