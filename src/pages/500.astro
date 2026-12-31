@@ -1,0 +1,20 @@
+---
+import { STARTING_SETTINGS } from '../config/shop';
+import { messages } from '../i18n';
+import Shop from '../layouts/Shop.astro';
+import { errorPageLang } from '../server/page-lang';
+import { getSettings } from '../server/settings';
+
+const lang = errorPageLang(Astro);
+const t = messages[lang];
+// The database itself may be the problem.
+const settings = await getSettings().catch(() => STARTING_SETTINGS);
+---
+
+<Shop lang={lang} settings={settings} title={`${t.errorTitle} | ${settings.name}`} page="message">
+  <section class="message">
+    <h1>{t.error}</h1>
+    <p>{t.errorText}</p>
+    <a class="button" href={`/${lang}`}>{t.tryAgain}</a>
+  </section>
+</Shop>

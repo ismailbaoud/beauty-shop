@@ -1,0 +1,48 @@
+{
+  "name": "beauty-shop",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "check": "cf workers types && astro check",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "art": "node scripts/make-sample-art.mjs",
+    "db:local": "node scripts/db.mjs --local",
+    "db:create": "cf d1 create --name beauty-shop",
+    "photos:create": "cf kv namespaces create --title beauty-shop-photos",
+    "db:online": "node scripts/db.mjs",
+    "deploy": "cf deploy"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
+    "@astrojs/react": "^7.1.11",
+    "@fontsource-variable/bodoni-moda": "^6.0.1",
+    "@fontsource-variable/hanken-grotesk": "^6.0.2",
+    "@fontsource-variable/readex-pro": "^6.0.2",
+    "@fontsource/amiri": "^6.0.1",
+    "@nanostores/react": "^2.0.1",
+    "astro": "^7.5.5",
+    "nanostores": "^1.5.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.64.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "cf": "^1.4.0",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "playwright-core": "1.64.0"
+  }
+}

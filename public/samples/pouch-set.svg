@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<defs><filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="pouch" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#e7b8c1"/><stop offset=".45" stop-color="#D98C9B"/><stop offset="1" stop-color="#875760"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#9C6B28"/><stop offset=".16" stop-color="#D9A95B"/>
+    <stop offset=".3" stop-color="#F7E3B0"/><stop offset=".46" stop-color="#D9A95B"/>
+    <stop offset="1" stop-color="#9C6B28"/>
+  </linearGradient>
+  <linearGradient id="wax" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#7a0b27"/><stop offset=".16" stop-color="#C4123F"/>
+    <stop offset=".3" stop-color="#da6c88"/><stop offset=".46" stop-color="#C4123F"/>
+    <stop offset="1" stop-color="#7a0b27"/>
+  </linearGradient>
+  <linearGradient id="glass" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#B8486A"/><stop offset=".16" stop-color="#F29CB0"/>
+    <stop offset=".3" stop-color="#FFE8EC"/><stop offset=".46" stop-color="#F29CB0"/>
+    <stop offset="1" stop-color="#B8486A"/>
+  </linearGradient>
+  <linearGradient id="case" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#14050B"/><stop offset=".16" stop-color="#2A0B17"/>
+    <stop offset=".3" stop-color="#5A2A40"/><stop offset=".46" stop-color="#2A0B17"/>
+    <stop offset="1" stop-color="#14050B"/>
+  </linearGradient></defs>
+<ellipse cx="200" cy="432" rx="146" ry="15" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+      <g transform="rotate(-9 136 200)"><path d="M118 156v-44c0-14 22-30 34-34v78z" fill="url(#wax)"/><rect x="112" y="152" width="46" height="26" fill="url(#gold)"/><rect x="104" y="174" width="62" height="120" rx="6" fill="url(#case)"/></g>
+      <rect x="182" y="92" width="44" height="84" rx="8" fill="url(#gold)"/><rect x="178" y="172" width="52" height="130" rx="12" fill="url(#glass)"/>
+      <g transform="rotate(10 280 200)"><rect x="272" y="150" width="12" height="150" rx="5" fill="url(#gold)"/><path d="M256 152c-6-38 4-66 22-82 18 16 28 44 22 82z" fill="#774d55"/><path d="M262 116c2-20 8-34 16-46 8 12 14 26 16 46-10 6-22 6-32 0z" fill="#F7C9B4"/></g>
+      <path d="M58 254c-2-10 4-16 14-16h256c10 0 16 6 14 16l14 148c2 18-8 28-24 28H68c-16 0-26-10-24-28z" fill="url(#pouch)"/>
+      <path d="M56 258h288" stroke="#82545d" stroke-width="8"/><path d="M56 258h288" stroke="#E7C27A" stroke-width="3" stroke-dasharray="5 4"/>
+      <path d="M326 258l14 34c2 8-10 12-14 4l-8-34z" fill="url(#gold)"/>
+      <path d="M150 360c20-34 40 26 56-6s34 8 46-8" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75"/>
+</svg>

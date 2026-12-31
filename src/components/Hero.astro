@@ -1,0 +1,95 @@
+---
+import '@fontsource-variable/bodoni-moda/opsz-italic.css';
+import { HERO_SHADES } from '../config/shop';
+import { messages } from '../i18n';
+import { direction, pick, type Lang } from '../lib/lang';
+
+interface Props {
+  lang: Lang;
+  tagline: string;
+}
+
+const { lang, tagline } = Astro.props;
+const t = messages[lang];
+const isMirrored = direction(lang) === 'rtl';
+/** Arabic reads from the right, so the lipstick paints from the right too. */
+const mirror = isMirrored ? 'translate(1000 0) scale(-1 1)' : undefined;
+
+/**
+ * The smear is a bundle of parallel brush strokes. Uneven ends and a few thin,
+ * longer hairs make it look like colour dragged across skin.
+ * [offset from the top, where it ends, thickness]
+ */
+const strokes = [
+  [84, 786, 20], [98, 842, 26], [114, 872, 28], [131, 850, 28], [148, 896, 28],
+  [165, 880, 28], [182, 906, 30], [199, 890, 28], [216, 902, 28], [233, 864, 28],
+  [250, 884, 28], [267, 838, 26], [282, 858, 22], [296, 770, 16],
+  [106, 908, 5], [139, 930, 6], [174, 944, 5], [207, 938, 7], [241, 924, 5], [274, 896, 6],
+] as const;
+/** Darker lines inside the smear, where the brush pressed harder. */
+const grooves = [[123, 800], [157, 860], [191, 876], [225, 846], [258, 812]] as const;
+
+const curve = (y: number, end: number): string =>
+  `M-420 ${y + 8}C-120 ${y - 10} 220 ${y - 12} 480 ${y}S${end - 140} ${y + 12} ${end} ${y - 5}`;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <h1 id="hero-title" class="hero__title">
+    <span class="hero__line">{t.hero[0]}</span> <span class="visually-hidden">{t.hero[1]}</span>
+  </h1>
+
+  <svg class="hero__smear" viewBox="0 0 1000 340" aria-hidden="true" data-smear>
+    <g transform={mirror}>
+      <g class="smear smear--under" data-smear-under>
+        {strokes.map(([y, end, width]) => <path d={curve(y, end)} stroke-width={width} />)}
+      </g>
+      <g class="smear smear--top">
+        {
+          strokes.map(([y, end, width], i) => (
+            <path d={curve(y, end)} stroke-width={width} pathLength="1" style={`--lag:${(i * 7) % 5}`} />
+          ))
+        }
+        {grooves.map(([y, end]) => <path class="smear__groove" d={curve(y, end)} stroke-width="4" pathLength="1" />)}
+      </g>
+    </g>
+    <text class="hero__word" x={isMirrored ? 978 : 22} y={isMirrored ? 226 : 256}>{t.hero[1]}</text>
+    <g transform={mirror}><g class="lipstick">
+      <g transform="translate(912 196) rotate(202)">
+        <defs>
+          <linearGradient id="hero-case"><stop offset="0" stop-color="#14050B" /><stop offset=".3" stop-color="#6B3850" /><stop offset=".5" stop-color="#2A0B17" /><stop offset="1" stop-color="#14050B" /></linearGradient>
+          <linearGradient id="hero-gold"><stop offset="0" stop-color="#9C6B28" /><stop offset=".3" stop-color="#F7E3B0" /><stop offset=".5" stop-color="#D9A95B" /><stop offset="1" stop-color="#9C6B28" /></linearGradient>
+          <linearGradient id="hero-gloss"><stop offset="0" stop-color="#000" stop-opacity=".34" /><stop offset=".3" stop-color="#fff" stop-opacity=".5" /><stop offset=".55" stop-color="#fff" stop-opacity="0" /><stop offset="1" stop-color="#000" stop-opacity=".34" /></linearGradient>
+        </defs>
+        <path class="lipstick__wax" d="M-42 150V48C-42 26 0 0 28-10c10 4 14 12 14 24v136z"></path>
+        <path d="M-42 150V48C-42 26 0 0 28-10c10 4 14 12 14 24v136z" fill="url(#hero-gloss)"></path>
+        <path d="M-42 50C-42 26 0 0 28-10 40 14-8 62-42 66z" fill="#fff" opacity=".22"></path>
+        <rect x="-50" y="142" width="100" height="66" rx="4" fill="url(#hero-gold)"></rect>
+        <rect x="-64" y="204" width="128" height="190" rx="10" fill="url(#hero-case)"></rect>
+        <rect x="-64" y="204" width="128" height="11" rx="5" fill="url(#hero-gold)"></rect>
+      </g>
+    </g></g>
+  </svg>
+
+  <div class="hero__foot">
+    <fieldset class="shades" data-shades>
+      <legend class="visually-hidden">{t.pageColour}</legend>
+      <div class="shades__row">
+        {
+          HERO_SHADES.map(({ name, hex }, i) => (
+            <label class="shade" style={`--swatch:${hex}`}>
+              <input type="radio" name="shade" value={hex} data-name={pick(name, lang)} checked={i === 0} />
+              <span class="visually-hidden">{pick(name, lang)}</span>
+            </label>
+          ))
+        }
+      </div>
+      <p class="shades__name" aria-hidden="true" data-shade-name>{pick(HERO_SHADES[0]!.name, lang)}</p>
+    </fieldset>
+    <p class="hero__tagline">{tagline} {t.heroText}</p>
+    <a class="button hero__cta" href="#products">{t.seeProducts}</a>
+  </div>
+</section>
+
+<script>
+  import '../scripts/shade';
+</script>

@@ -1,0 +1,14 @@
+---
+import Admin from '../../components/admin/Admin';
+import Base from '../../layouts/Base.astro';
+import { getSettings } from '../../server/settings';
+import '../../styles/admin.css';
+
+const { name } = await getSettings();
+---
+
+<Base lang="en" title={`Products | ${name}`} siteName={name} noindex>
+  <main>
+    <Admin client:only="react" />
+  </main>
+</Base>

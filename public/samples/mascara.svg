@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<defs><filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="body" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#421635"/><stop offset=".16" stop-color="#6B2455"/>
+    <stop offset=".3" stop-color="#a37796"/><stop offset=".46" stop-color="#6B2455"/>
+    <stop offset="1" stop-color="#421635"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#9C6B28"/><stop offset=".16" stop-color="#D9A95B"/>
+    <stop offset=".3" stop-color="#F7E3B0"/><stop offset=".46" stop-color="#D9A95B"/>
+    <stop offset="1" stop-color="#9C6B28"/>
+  </linearGradient>
+  <linearGradient id="cap" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#14050B"/><stop offset=".16" stop-color="#2A0B17"/>
+    <stop offset=".3" stop-color="#5A2A40"/><stop offset=".46" stop-color="#2A0B17"/>
+    <stop offset="1" stop-color="#14050B"/>
+  </linearGradient></defs>
+<ellipse cx="140" cy="430" rx="42" ry="13" fill="#2A0B17" opacity=".2" filter="url(#soft)"/><ellipse cx="262" cy="430" rx="46" ry="13" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+      <rect x="110" y="176" width="58" height="252" rx="12" fill="url(#body)"/><rect x="118" y="150" width="42" height="30" rx="4" fill="url(#gold)"/>
+      <rect x="110" y="196" width="58" height="8" fill="url(#gold)"/>
+      <g transform="rotate(14 262 260)"><rect x="234" y="236" width="56" height="190" rx="12" fill="url(#cap)"/>
+      <rect x="234" y="236" width="56" height="10" fill="url(#gold)"/><rect x="258" y="164" width="8" height="74" fill="url(#gold)"/>
+      <path d="M262 44c14 6 20 34 20 62s-8 56-20 60c-12-4-20-32-20-60s6-56 20-62z" fill="#1A070F"/>
+      <g stroke="#1A070F" stroke-width="3.4" stroke-linecap="round"><path d="M244.1072278585679 52 279.8927721414321 60"/><path d="M241.35951139147176 60.599999999999994 282.64048860852824 68.6"/><path d="M238.89463257583645 69.2 285.10536742416355 77.2"/><path d="M236.8361907279156 77.8 287.1638092720844 85.8"/><path d="M235.28740471726854 86.4 288.71259528273146 94.4"/><path d="M234.3259371416363 95 289.6740628583637 103"/><path d="M234 103.6 290 111.6"/><path d="M234.3259371416363 112.19999999999999 289.6740628583637 120.19999999999999"/><path d="M235.28740471726854 120.8 288.71259528273146 128.8"/><path d="M236.8361907279156 129.39999999999998 287.1638092720844 137.39999999999998"/><path d="M238.89463257583645 138 285.10536742416355 146"/><path d="M241.35951139147176 146.6 282.64048860852824 154.6"/><path d="M244.1072278585679 155.2 279.8927721414321 163.2"/></g></g>
+</svg>

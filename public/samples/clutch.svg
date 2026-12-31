@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<defs><filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="satin" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#e0caa8"/><stop offset=".45" stop-color="#B98A3E"/><stop offset="1" stop-color="#644b21"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#F7E3B0"/><stop offset=".45" stop-color="#D9A95B"/><stop offset="1" stop-color="#9C6B28"/>
+  </linearGradient></defs>
+<ellipse cx="200" cy="412" rx="150" ry="14" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+      <path d="M66 236c-16 22-22 78-12 142 3 18 14 28 32 28h228c18 0 29-10 32-28 10-64 4-120-12-142z" fill="url(#satin)"/>
+      <path d="M102 244c-10.88888888888889 50 -16.333333333333332 100 -10.88888888888889 158" stroke="#82612b" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/><path d="M136 244c-7.111111111111111 50 -10.666666666666666 100 -7.111111111111111 158" stroke="#d5b98b" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/><path d="M170 244c-3.3333333333333335 50 -5 100 -3.3333333333333335 158" stroke="#82612b" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/><path d="M230 244c3.3333333333333335 50 5 100 3.3333333333333335 158" stroke="#82612b" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/><path d="M264 244c7.111111111111111 50 10.666666666666666 100 7.111111111111111 158" stroke="#d5b98b" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/><path d="M298 244c10.88888888888889 50 16.333333333333332 100 10.88888888888889 158" stroke="#82612b" stroke-width="5" fill="none" opacity=".4" stroke-linecap="round"/>
+      <path d="M62 226c0-10 8-16 18-16h240c10 0 18 6 18 16v12c0 8-6 12-14 12H76c-8 0-14-4-14-12z" fill="url(#gold)"/>
+      <path d="M190 206c-14-18-6-38 8-38s20 18 6 38zM210 206c14-18 6-38-8-38" fill="url(#gold)"/>
+      <circle cx="187" cy="186" r="14" fill="url(#gold)"/><circle cx="215" cy="186" r="14" fill="#FFF3DC"/><circle cx="210" cy="181" r="4" fill="#fff"/>
+</svg>

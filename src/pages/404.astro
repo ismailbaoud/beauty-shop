@@ -1,0 +1,18 @@
+---
+import { messages } from '../i18n';
+import Shop from '../layouts/Shop.astro';
+import { errorPageLang } from '../server/page-lang';
+import { getSettings } from '../server/settings';
+
+const lang = errorPageLang(Astro);
+const t = messages[lang];
+const settings = await getSettings();
+---
+
+<Shop lang={lang} settings={settings} title={`${t.notFoundTitle} | ${settings.name}`} page="message">
+  <section class="message">
+    <h1>{t.notFound}</h1>
+    <p>{t.notFoundText}</p>
+    <a class="button" href={`/${lang}#products`}>{t.seeProducts}</a>
+  </section>
+</Shop>

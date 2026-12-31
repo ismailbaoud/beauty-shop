@@ -1,0 +1,118 @@
+---
+import Base from './Base.astro';
+import BagIcon from '../components/BagIcon.astro';
+import LanguageMenu from '../components/LanguageMenu.astro';
+import { messages } from '../i18n';
+import { pick, type Lang } from '../lib/lang';
+import type { PublicProduct } from '../lib/product';
+import type { Settings } from '../lib/settings';
+import { whatsappUrl } from '../lib/whatsapp';
+import type { PageData } from '../scripts/page-data';
+
+interface Props {
+  lang: Lang;
+  settings: Settings;
+  title: string;
+  description?: string;
+  image?: string;
+  /** Products that can be added from this page. */
+  products?: PublicProduct[];
+  activeCategory?: string;
+  /** The address after the language, for pages that exist in every language. */
+  path?: string;
+  page: 'home' | 'product' | 'message';
+}
+
+const { lang, settings, title, image, products = [], activeCategory = '', path, page } = Astro.props;
+const t = messages[lang];
+const home = `/${lang}`;
+const tagline = pick(settings.tagline, lang);
+const categories = [{ id: '', label: t.all }, ...settings.categories.map(({ id, name }) => ({ id, label: pick(name, lang) }))];
+const pageData: PageData = {
+  shopName: settings.name,
+  whatsappNumber: settings.whatsappNumber,
+  products: products.map(({ id, name, options, priceCents, photos }) => ({ id, name, options, priceCents, photos: photos.slice(0, 1) })),
+};
+---
+
+<Base lang={lang} title={title} siteName={settings.name} description={Astro.props.description || tagline} image={image} path={path}>
+  <slot name="head" slot="head" />
+  <a class="skip-link" href="#main">{t.skip}</a>
+
+  <header class="header" data-page={page}>
+    <a class:list={['header__name', { 'is-long': settings.name.length > 12 }]} href={home}><bdi>{settings.name}</bdi></a>
+    <nav class="header__nav" aria-label={t.categories}>
+      <ul class="chips">
+        {
+          categories.map(({ id, label }) => (
+            <li>
+              <a
+                class="chip"
+                href={id ? `${home}?category=${id}#products` : `${home}#products`}
+                data-category={id}
+                aria-current={page === 'home' && id === activeCategory ? 'true' : undefined}
+              >
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <LanguageMenu lang={lang} path={path ?? ''} />
+    <button class="bag-button" type="button" data-open-bag data-fly-target>
+      <BagIcon />
+      <span class="bag-button__label">{t.bag}</span>
+      <span class="bag-button__count" data-bag-count hidden></span>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+
+  <footer class="footer">
+    <p class="footer__name"><bdi>{settings.name}</bdi></p>
+    {tagline && <p>{tagline}</p>}
+    {
+      settings.whatsappNumber && (
+        <a class="footer__link" href={whatsappUrl(settings.whatsappNumber)} target="_blank" rel="noopener">
+          {t.askAnything}
+        </a>
+      )
+    }
+  </footer>
+
+  {
+    page !== 'product' && (
+      <button class="bag-bar" type="button" data-open-bag data-bag-bar inert>
+        <span>{t.viewBag}</span>
+        <span data-bag-summary />
+      </button>
+    )
+  }
+
+  <dialog class="panel" id="bag" aria-labelledby="bag-title">
+    <div data-bag-root>
+      <h2 id="bag-title" class="panel__loading">{t.openingBag}</h2>
+    </div>
+  </dialog>
+
+  <dialog class="panel panel--small" id="choose" aria-labelledby="choose-title">
+    <div class="panel__head">
+      <h2 id="choose-title">{t.chooseShade}</h2>
+      <button class="icon-button" type="button" data-close aria-label={t.close}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <p class="choose__name"><bdi data-choose-name></bdi></p>
+    <ul class="choose__list" data-choose-list></ul>
+  </dialog>
+
+  <p class="visually-hidden" role="status" data-announce></p>
+  <script type="application/json" id="page-data" is:inline set:html={JSON.stringify(pageData).replaceAll('<', '\\u003c')} />
+  <script>
+    import '../scripts/bag-ui';
+    import '../scripts/add-to-bag';
+  </script>
+</Base>

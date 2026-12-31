@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<defs><filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="gel" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#873245"/><stop offset=".16" stop-color="#D9506F"/>
+    <stop offset=".3" stop-color="#e793a6"/><stop offset=".46" stop-color="#D9506F"/>
+    <stop offset="1" stop-color="#873245"/>
+  </linearGradient>
+  <linearGradient id="cap" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#9C6B28"/><stop offset=".16" stop-color="#D9A95B"/>
+    <stop offset=".3" stop-color="#F7E3B0"/><stop offset=".46" stop-color="#D9A95B"/>
+    <stop offset="1" stop-color="#9C6B28"/>
+  </linearGradient>
+  <linearGradient id="capb" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#57202d"/><stop offset=".16" stop-color="#8d3448"/>
+    <stop offset=".3" stop-color="#b8818e"/><stop offset=".46" stop-color="#8d3448"/>
+    <stop offset="1" stop-color="#57202d"/>
+  </linearGradient></defs>
+<ellipse cx="150" cy="430" rx="46" ry="13" fill="#2A0B17" opacity=".2" filter="url(#soft)"/><ellipse cx="252" cy="430" rx="46" ry="13" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+      <g transform="rotate(-5 150 300)"><rect x="118" y="206" width="66" height="222" rx="16" fill="#fff" opacity=".55"/>
+      <rect x="125" y="214" width="52" height="206" rx="12" fill="url(#gel)" opacity=".94"/>
+      <rect x="147" y="196" width="8" height="180" rx="4" fill="#fff" opacity=".28"/>
+      <rect x="122" y="78" width="58" height="132" rx="10" fill="url(#cap)"/></g>
+      <g transform="rotate(7 252 300)"><rect x="220" y="236" width="66" height="192" rx="16" fill="#fff" opacity=".55"/>
+      <rect x="227" y="244" width="52" height="176" rx="12" fill="url(#capb)" opacity=".94"/>
+      <rect x="224" y="112" width="58" height="128" rx="10" fill="url(#cap)"/></g>
+</svg>

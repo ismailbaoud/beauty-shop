@@ -1,0 +1,48 @@
+---
+import Base from '../../layouts/Base.astro';
+import { getSettings } from '../../server/settings';
+import '../../styles/admin.css';
+
+const { name } = await getSettings();
+---
+
+<Base lang="en" title={`Sign in | ${name}`} siteName={name} noindex>
+  <main class="login">
+    <form data-login>
+      <h1><bdi>{name}</bdi></h1>
+      <p>Sign in to manage your shop.</p>
+      <label class="field">
+        <span>Password</span>
+        <input type="password" name="password" autocomplete="current-password" required />
+      </label>
+      <p class="error" role="alert" data-error></p>
+      <button class="button" type="submit">Sign in</button>
+    </form>
+  </main>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-login]')!;
+  const errorText = form.querySelector<HTMLElement>('[data-error]')!;
+  const button = form.querySelector('button')!;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    button.disabled = true;
+    errorText.textContent = '';
+    try {
+      const response = await fetch('/api/admin/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password: new FormData(form).get('password') }),
+      });
+      if (response.ok) return location.assign('/admin');
+      const { message } = (await response.json()) as { message: string };
+      errorText.textContent = message;
+    } catch {
+      errorText.textContent = 'No connection to the shop. Check your internet and try again.';
+    }
+    button.disabled = false;
+    form.querySelector('input')!.select();
+  });
+</script>

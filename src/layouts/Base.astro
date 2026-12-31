@@ -1,0 +1,66 @@
+---
+import '@fontsource-variable/bodoni-moda/opsz.css';
+import '@fontsource-variable/hanken-grotesk/wght.css';
+import '@fontsource/amiri/arabic-700.css';
+import '@fontsource-variable/readex-pro/wght.css';
+import displayFont from '@fontsource-variable/bodoni-moda/files/bodoni-moda-latin-opsz-normal.woff2?url';
+import textFont from '@fontsource-variable/hanken-grotesk/files/hanken-grotesk-latin-wght-normal.woff2?url';
+import arabicDisplayFont from '@fontsource/amiri/files/amiri-arabic-700-normal.woff2?url';
+import arabicTextFont from '@fontsource-variable/readex-pro/files/readex-pro-arabic-wght-normal.woff2?url';
+import '../styles/global.css';
+import { DEFAULT_LANG, direction, LANGS, type Lang } from '../lib/lang';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  siteName: string;
+  description?: string;
+  image?: string;
+  /** The address after the language, for pages that exist in every language. */
+  path?: string;
+  noindex?: boolean;
+}
+
+const { lang, title, siteName, description, image, path, noindex = false } = Astro.props;
+const fonts = lang === 'ar' ? [arabicDisplayFont, arabicTextFont, textFont] : [displayFont, textFont];
+const address = (other: Lang): string => new URL(`/${other}${path}`, Astro.url).href;
+---
+
+<!doctype html>
+<html lang={lang} dir={direction(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta property="og:title" content={title} />
+    {description && <meta property="og:description" content={description} />}
+    <meta property="og:site_name" content={siteName} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.url).href} />
+    {image && <meta property="og:image" content={new URL(image, Astro.url).href} />}
+    {
+      path !== undefined && (
+        <>
+          <link rel="canonical" href={address(lang)} />
+          {LANGS.map((other) => <link rel="alternate" hreflang={other} href={address(other)} />)}
+          <link rel="alternate" hreflang="x-default" href={path ? address(DEFAULT_LANG) : new URL('/', Astro.url).href} />
+        </>
+      )
+    }
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#FFF8F9" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {fonts.map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
+    <script is:inline>
+      // Before the first paint, so the page never flashes in another shade.
+      try {
+        const saved = localStorage.getItem('shade');
+        if (/^#[0-9a-f]{6}$/i.test(saved)) document.documentElement.style.setProperty('--shade', saved);
+      } catch {}
+    </script>
+    <slot name="head" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

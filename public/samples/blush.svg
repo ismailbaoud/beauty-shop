@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<defs><filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="shell" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#5A2A40"/><stop offset=".45" stop-color="#2A0B17"/><stop offset="1" stop-color="#14050B"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#F7E3B0"/><stop offset=".45" stop-color="#D9A95B"/><stop offset="1" stop-color="#9C6B28"/>
+  </linearGradient>
+  <linearGradient id="mirror" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#E6DDE4"/><stop offset="1" stop-color="#B9A5B2"/>
+  </linearGradient>
+  <linearGradient id="powder" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#f0bbc1"/><stop offset=".45" stop-color="#e6929b"/><stop offset="1" stop-color="#8f5b60"/>
+  </linearGradient></defs>
+<ellipse cx="200" cy="432" rx="122" ry="15" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+      <circle cx="200" cy="168" r="112" fill="url(#shell)"/><circle cx="200" cy="168" r="100" fill="url(#gold)"/>
+      <circle cx="200" cy="168" r="95" fill="url(#mirror)"/>
+      <path d="M142 206 226 88M168 226l84-118" stroke="#fff" stroke-width="12" stroke-linecap="round" opacity=".55"/>
+      <rect x="168" y="268" width="64" height="18" rx="8" fill="url(#gold)"/>
+      <ellipse cx="200" cy="356" rx="124" ry="74" fill="url(#shell)"/><ellipse cx="200" cy="349" rx="118" ry="67" fill="url(#gold)"/>
+      <ellipse cx="200" cy="349" rx="108" ry="59" fill="url(#powder)"/>
+      <g fill="none" stroke="#c16972" stroke-width="3" opacity=".55">
+      <path d="M200 316c30 0 30 32 0 32s-30-32 0-32zM200 350c30 0 30 32 0 32s-30-32 0-32zM150 333c28-4 40 16 48 16s20-20 52-16M150 366c28 4 40-16 48-16s20 20 52 16"/></g>
+</svg>

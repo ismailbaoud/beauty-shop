@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<defs><filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="gold" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#F7E3B0"/><stop offset=".45" stop-color="#D9A95B"/><stop offset="1" stop-color="#9C6B28"/>
+  </linearGradient>
+  <linearGradient id="gem" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#e1a2b7"/><stop offset=".45" stop-color="#B5174B"/><stop offset="1" stop-color="#640d29"/>
+  </linearGradient><radialGradient id="pearl" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#F6E6E4"/><stop offset="1" stop-color="#C9A3A6"/></radialGradient></defs>
+<g transform="translate(126 0)"><ellipse cx="6" cy="398" rx="44" ry="10" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+          <circle cy="96" r="22" fill="url(#pearl)"/><path d="M0 118v26" stroke="#D9A95B" stroke-width="5"/>
+          <circle cy="200" r="54" fill="none" stroke="url(#gold)" stroke-width="13"/>
+          <path d="M0 176 26 206 0 250-26 206z" fill="url(#gem)"/><path d="M0 176 26 206H-26z" fill="#fff" opacity=".32"/>
+          <path d="M0 254v22" stroke="#D9A95B" stroke-width="5"/>
+          <path d="M0 274c22 32 34 52 34 72a34 34 0 0 1-68 0c0-20 12-40 34-72z" fill="url(#gem)"/>
+          <path d="M-16 330c2-10 6-18 12-26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".65"/></g><g transform="translate(274 28)"><ellipse cx="6" cy="384" rx="44" ry="10" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+          <circle cy="96" r="22" fill="url(#pearl)"/><path d="M0 118v26" stroke="#D9A95B" stroke-width="5"/>
+          <circle cy="200" r="54" fill="none" stroke="url(#gold)" stroke-width="13"/>
+          <path d="M0 176 26 206 0 250-26 206z" fill="url(#gem)"/><path d="M0 176 26 206H-26z" fill="#fff" opacity=".32"/>
+          <path d="M0 254v22" stroke="#D9A95B" stroke-width="5"/>
+          <path d="M0 274c22 32 34 52 34 72a34 34 0 0 1-68 0c0-20 12-40 34-72z" fill="url(#gem)"/>
+          <path d="M-16 330c2-10 6-18 12-26" stroke="#fff" stroke-width="7" stroke-linecap="round" fill="none" opacity=".65"/></g>
+</svg>

@@ -1,0 +1,54 @@
+---
+import { messages } from '../i18n';
+import type { Lang } from '../lib/lang';
+import { buildOrderMessage, NOBODY } from '../lib/order';
+import type { PublicProduct } from '../lib/product';
+
+interface Props {
+  lang: Lang;
+  shopName: string;
+  products: PublicProduct[];
+}
+
+const { lang, shopName, products } = Astro.props;
+const t = messages[lang];
+const sample = products
+  .filter(({ soldOut }) => !soldOut)
+  .slice(0, 2)
+  .map(({ id, name, options, priceCents, photos }, i) => ({
+    productId: id,
+    name,
+    option: options[0]?.id ?? '',
+    optionName: options[0]?.name ?? null,
+    priceCents,
+    quantity: 2 - i,
+    photo: photos[0] ?? '',
+  }));
+---
+
+<section class="steps" aria-labelledby="steps-title">
+  <div class="steps__inner">
+    <div>
+      <h2 id="steps-title">{t.howToOrder}</h2>
+      <ol class="steps__list">
+        {
+          t.steps.map(([title, text]) => (
+            <li>
+              <h3>{title}</h3>
+              <p>{text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+    {
+      sample.length > 0 && (
+        <figure class="chat">
+          <figcaption>{t.chatCaption(shopName)}</figcaption>
+          <p class="chat__bubble">{buildOrderMessage(sample, NOBODY, lang)}</p>
+          <p class="chat__bubble chat__bubble--reply">{t.chatReply}</p>
+        </figure>
+      )
+    }
+  </div>
+</section>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<defs><filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="case" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#14050B"/><stop offset=".16" stop-color="#2A0B17"/>
+    <stop offset=".3" stop-color="#5A2A40"/><stop offset=".46" stop-color="#2A0B17"/>
+    <stop offset="1" stop-color="#14050B"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#9C6B28"/><stop offset=".16" stop-color="#D9A95B"/>
+    <stop offset=".3" stop-color="#F7E3B0"/><stop offset=".46" stop-color="#D9A95B"/>
+    <stop offset="1" stop-color="#9C6B28"/>
+  </linearGradient>
+  <linearGradient id="wax" x1="0" x2="1" y1="0" y2="0">
+    <stop offset="0" stop-color="#7a0b27"/><stop offset=".16" stop-color="#C4123F"/>
+    <stop offset=".3" stop-color="#da6c88"/><stop offset=".46" stop-color="#C4123F"/>
+    <stop offset="1" stop-color="#7a0b27"/>
+  </linearGradient>
+  <linearGradient id="cut" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#e2899f"/><stop offset=".45" stop-color="#cd385e"/><stop offset="1" stop-color="#C4123F"/>
+  </linearGradient></defs>
+<ellipse cx="152" cy="428" rx="62" ry="13" fill="#2A0B17" opacity=".2" filter="url(#soft)"/><ellipse cx="272" cy="430" rx="58" ry="13" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+      <path d="M126 236V128c0-18 34-46 54-52v160z" fill="url(#wax)"/>
+      <path d="M126 130c2-19 34-46 54-54 5 22-30 58-54 66z" fill="url(#cut)"/>
+      <rect x="117" y="228" width="72" height="58" rx="4" fill="url(#gold)"/>
+      <rect x="117" y="244" width="72" height="3" fill="#7A4F18" opacity=".4"/>
+      <rect x="104" y="280" width="98" height="146" rx="8" fill="url(#case)"/>
+      <rect x="104" y="280" width="98" height="9" rx="4" fill="url(#gold)"/>
+      <g transform="rotate(8 270 330)"><rect x="224" y="222" width="94" height="204" rx="12" fill="url(#case)"/>
+      <rect x="224" y="398" width="94" height="12" fill="url(#gold)"/></g>
+</svg>

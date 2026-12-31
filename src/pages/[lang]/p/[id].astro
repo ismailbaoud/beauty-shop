@@ -1,0 +1,132 @@
+---
+import ProductCard from '../../../components/ProductCard.astro';
+import { messages } from '../../../i18n';
+import Shop from '../../../layouts/Shop.astro';
+import { isLang, pick } from '../../../lib/lang';
+import { formatMoney } from '../../../lib/money';
+import { categoryName } from '../../../lib/settings';
+import { whatsappUrl } from '../../../lib/whatsapp';
+import { storePage } from '../../../server/page-cache';
+import { getProduct, getRelated } from '../../../server/products';
+import { getSettings } from '../../../server/settings';
+
+const { lang } = Astro.params;
+if (!isLang(lang)) return Astro.rewrite('/404');
+const [product, settings] = await Promise.all([getProduct(Astro.params.id ?? ''), getSettings()]);
+if (!product) return Astro.rewrite('/404');
+storePage(Astro.cache);
+
+const t = messages[lang];
+const name = pick(product.name, lang);
+const description = pick(product.description, lang);
+const { id, category, priceCents, shade, options, photos, soldOut } = product;
+const related = await getRelated(product, 4);
+const path = `/p/${id}`;
+const { whatsappNumber } = settings;
+const question = whatsappUrl(whatsappNumber, t.question(name, new URL(`/${lang}${path}`, Astro.url).href));
+---
+
+<Shop
+  lang={lang}
+  settings={settings}
+  title={`${name}, ${formatMoney(priceCents, lang)} | ${settings.name}`}
+  description={description}
+  image={photos[0]}
+  products={[product, ...related]}
+  path={path}
+  page="product"
+>
+  <article class="product">
+    <div class="gallery" data-gallery style={`--tint:${shade};--swatch:${options[0]?.hex ?? shade}`}>
+      <svg class="gallery__swipe" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M-40 150C120 90 300 90 330 140S40 250 60 290s300-60 320 0-330 70-300 130 200 30 380 0"></path>
+      </svg>
+      <ul class="gallery__track" tabindex={photos.length > 1 ? 0 : undefined} aria-label={photos.length > 1 ? t.photosOf(name, photos.length) : undefined}>
+        {
+          photos.map((photo, i) => (
+            <li>
+              <img
+                src={photo}
+                alt={photos.length > 1 ? t.photoOf(name, i + 1, photos.length) : name}
+                width="800"
+                height="1000"
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchpriority={i === 0 ? 'high' : undefined}
+              />
+            </li>
+          ))
+        }
+        {photos.length === 0 && <li class="card__no-photo">{t.photoSoon}</li>}
+      </ul>
+      {
+        photos.length > 1 && (
+          <div class="gallery__dots" aria-hidden="true">
+            {photos.map(() => <i />)}
+          </div>
+        )
+      }
+    </div>
+
+    <form class="details" data-product-form data-id={id}>
+      <a class="details__category" href={`/${lang}?category=${category}#products`}>{categoryName(settings, category, lang)}</a>
+      <h1><bdi>{name}</bdi></h1>
+      <p class="details__price">{formatMoney(priceCents, lang)}</p>
+      {description && <p class="details__text">{description}</p>}
+
+      {
+        options.length > 0 && !soldOut && (
+          <fieldset class="options">
+            <legend>{t.shade}</legend>
+            <div class="options__row">
+              {options.map((option, i) => (
+                <label class="option" style={`--swatch:${option.hex}`}>
+                  <input type="radio" name="option" value={option.id} data-hex={option.hex} checked={i === 0} />
+                  <span>{pick(option.name, lang)}</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        )
+      }
+
+      {
+        soldOut ? (
+          <p class="details__sold-out">{t.soldOutNow}{whatsappNumber && ` ${t.soldOutAsk}`}</p>
+        ) : (
+          <div class="buy">
+            <div class="stepper" role="group" aria-label={t.quantity}>
+              <button type="button" data-step="-1" aria-label={t.oneLess}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /></svg>
+              </button>
+              <output data-quantity>1</output>
+              <button type="button" data-step="1" aria-label={t.oneMore}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+              </button>
+            </div>
+            <button class="button buy__add" type="submit">{t.addToBag}</button>
+          </div>
+        )
+      }
+      {
+        whatsappNumber && (
+          <a class="details__ask" href={question} target="_blank" rel="noopener">{t.askAbout}</a>
+        )
+      }
+    </form>
+  </article>
+
+  {
+    related.length > 0 && (
+      <section class="products" aria-labelledby="related-title">
+        <h2 id="related-title" class="products__title">{t.related}</h2>
+        <ul class="grid">
+          {related.map((other) => <ProductCard lang={lang} product={other} />)}
+        </ul>
+      </section>
+    )
+  }
+</Shop>
+
+<script>
+  import '../../../scripts/product-page';
+</script>

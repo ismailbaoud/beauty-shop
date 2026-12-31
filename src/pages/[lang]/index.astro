@@ -1,0 +1,81 @@
+---
+import Hero from '../../components/Hero.astro';
+import HowToOrder from '../../components/HowToOrder.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { messages } from '../../i18n';
+import Shop from '../../layouts/Shop.astro';
+import { isLang, pick } from '../../lib/lang';
+import { categoryName } from '../../lib/settings';
+import { storePage } from '../../server/page-cache';
+import { listProducts } from '../../server/products';
+import { getSettings } from '../../server/settings';
+
+const { lang } = Astro.params;
+if (!isLang(lang)) return Astro.rewrite('/404');
+const t = messages[lang];
+const [products, settings] = await Promise.all([listProducts(), getSettings()]);
+storePage(Astro.cache);
+const tagline = pick(settings.tagline, lang);
+const wanted = Astro.url.searchParams.get('category') ?? '';
+const category = settings.categories.some(({ id }) => id === wanted) ? wanted : '';
+const shown = products.filter((product) => !category || product.category === category);
+---
+
+<Shop
+  lang={lang}
+  settings={settings}
+  title={tagline ? `${settings.name} | ${tagline}` : settings.name}
+  products={products}
+  activeCategory={category}
+  path=""
+  page="home"
+>
+  <script is:inline slot="head">
+    // Grows a card's photo into the product page, and shrinks it back.
+    {
+      const photoFor = (url) => {
+        const id = url && new URL(url).pathname.match(/^\/[a-z]{2}\/p\/([^/]+)/)?.[1];
+        return id && document.querySelector(`[data-photo="${CSS.escape(decodeURIComponent(id))}"]`);
+      };
+      const name = (photo, value) => photo && (photo.style.viewTransitionName = value);
+      addEventListener('pageswap', (event) => {
+        if (event.viewTransition) name(photoFor(event.activation?.entry?.url), 'product-photo');
+      });
+      addEventListener('pagereveal', async (event) => {
+        const photo = photoFor(globalThis.navigation?.activation?.from?.url);
+        name(photo, event.viewTransition ? 'product-photo' : '');
+        await event.viewTransition?.finished.catch(() => {});
+        name(photo, '');
+      });
+    }
+  </script>
+
+  <Hero lang={lang} tagline={tagline} />
+
+  <section class="products" id="products" aria-labelledby="products-title">
+    <h2 id="products-title" class="products__title" data-products-title>
+      {category ? categoryName(settings, category, lang) : t.allProducts}
+    </h2>
+    <ul class="grid" data-grid>
+      {
+        products.map((product) => (
+          <ProductCard
+            lang={lang}
+            product={product}
+            hidden={!shown.includes(product)}
+            eager={shown.indexOf(product) >= 0 && shown.indexOf(product) < 4}
+          />
+        ))
+      }
+    </ul>
+    <p class="products__empty" data-empty hidden={shown.length > 0}>
+      {t.emptyCategory[0]}<a href={`/${lang}#products`}>{t.emptyCategory[1]}</a>{t.emptyCategory[2]}
+    </p>
+  </section>
+
+  <HowToOrder lang={lang} shopName={settings.name} products={products} />
+</Shop>
+
+<script>
+  import '../../scripts/filter';
+</script>

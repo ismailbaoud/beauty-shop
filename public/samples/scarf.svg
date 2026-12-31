@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 500" width="800" height="1000">
+<defs><filter id="soft" x="-30%" y="-200%" width="160%" height="500%"><feGaussianBlur stdDeviation="9"/></filter>
+  <linearGradient id="silk" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#d99385"/><stop offset=".45" stop-color="#C2503A"/><stop offset="1" stop-color="#783224"/>
+  </linearGradient>
+  <linearGradient id="silk2" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#e4b0a6"/><stop offset=".45" stop-color="#cf7765"/><stop offset="1" stop-color="#ab4633"/>
+  </linearGradient>
+  <linearGradient id="gold" x1="0" x2=".7" y1="0" y2="1">
+    <stop offset="0" stop-color="#F7E3B0"/><stop offset=".45" stop-color="#D9A95B"/><stop offset="1" stop-color="#9C6B28"/>
+  </linearGradient></defs>
+<ellipse cx="204" cy="434" rx="110" ry="14" fill="#2A0B17" opacity=".2" filter="url(#soft)"/>
+      <path d="M162 198C104 250 84 346 60 412c42 8 78-2 104-20 22-66 30-130 34-186z" fill="url(#silk)"/>
+      <path d="M210 202c10 74 42 150 70 224 26-2 48-14 64-34-22-78-60-150-104-198z" fill="url(#silk)"/>
+      <path d="M186 200c-10 80-20 150-14 232 28 6 50 4 70-6-4-80-8-156-28-226z" fill="url(#silk2)"/>
+      <path d="M96 122C104 60 300 60 306 124c4 46-52 86-106 86S92 166 96 122zm42 4c0 26 34 44 64 44s62-18 62-44-126-26-126 0z" fill="url(#silk)" fill-rule="evenodd"/>
+      <path d="M112 100c40-34 140-36 178-2" stroke="#e7b9b0" stroke-width="6" stroke-linecap="round" fill="none" opacity=".6"/>
+      <path d="M168 168c18-10 48-10 64 0 14 22 12 50-2 66-18 8-42 8-60 0-14-20-14-46-2-66z" fill="url(#silk2)"/>
+      <g fill="#FFF1E4" opacity=".85"><circle cx="96" cy="372" r="7.5"/><circle cx="122" cy="318" r="7.5"/><circle cx="146" cy="262" r="7.5"/><circle cx="196" cy="300" r="7.5"/><circle cx="204" cy="356" r="7.5"/><circle cx="194" cy="404" r="7.5"/><circle cx="292" cy="352" r="7.5"/><circle cx="266" cy="290" r="7.5"/><circle cx="312" cy="392" r="7.5"/><circle cx="128" cy="92" r="7.5"/><circle cx="274" cy="92" r="7.5"/></g>
+</svg>

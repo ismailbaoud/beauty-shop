@@ -1,0 +1,61 @@
+---
+import { messages } from '../i18n';
+import { pick, type Lang } from '../lib/lang';
+import { formatMoney } from '../lib/money';
+import type { PublicProduct } from '../lib/product';
+
+interface Props {
+  lang: Lang;
+  product: PublicProduct;
+  /** The first cards are on screen at once, so their photos load right away. */
+  eager?: boolean;
+  hidden?: boolean;
+}
+
+const { lang, product, eager = false, hidden = false } = Astro.props;
+const t = messages[lang];
+const name = pick(product.name, lang);
+const { id, priceCents, shade, options, photos, soldOut } = product;
+const DOTS = 4;
+---
+
+<li class="card" data-card data-category={product.category} hidden={hidden}>
+  <a class="card__link" href={`/${lang}/p/${id}`} data-astro-prefetch>
+    <div class="card__photo" style={`--tint:${shade}`} data-photo={id}>
+      <svg class="card__swipe" viewBox="0 0 400 500" preserveAspectRatio="none" aria-hidden="true">
+        <path pathLength="1" d="M-40 150C120 90 300 90 330 140S40 250 60 290s300-60 320 0-330 70-300 130 200 30 380 0"></path>
+      </svg>
+      {
+        photos[0] ? (
+          <img src={photos[0]} alt="" width="800" height="1000" loading={eager ? 'eager' : 'lazy'} decoding="async" />
+        ) : (
+          <span class="card__no-photo">{t.photoSoon}</span>
+        )
+      }
+      {soldOut && <span class="badge">{t.soldOut}</span>}
+    </div>
+    <h3 class="card__name"><bdi>{name}</bdi></h3>
+    <p class="card__row">
+      <span class="card__price">{formatMoney(priceCents, lang)}</span>
+      {
+        options.length > 0 && (
+          <span class="dots">
+            <span class="visually-hidden">{t.shades(options.length)}</span>
+            {options.slice(0, DOTS).map(({ hex }) => <i style={`background:${hex}`} />)}
+            {options.length > DOTS && <b aria-hidden="true">+{options.length - DOTS}</b>}
+          </span>
+        )
+      }
+    </p>
+  </a>
+  {
+    !soldOut && (
+      <button class="card__add" type="button" data-add={id} aria-label={t.addNamed(name)}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path class="card__plus" d="M12 5v14M5 12h14" />
+          <path class="card__tick" d="m5 12.5 4.5 4.5L19 7.5" pathLength="1" />
+        </svg>
+      </button>
+    )
+  }
+</li>

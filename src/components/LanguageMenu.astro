@@ -1,0 +1,35 @@
+---
+import { messages } from '../i18n';
+import { LANG_NAMES, LANGS, type Lang } from '../lib/lang';
+
+interface Props {
+  lang: Lang;
+  /** The address after the language. */
+  path: string;
+}
+
+const { lang, path } = Astro.props;
+const SHORT = { fr: 'FR', ar: 'ع', en: 'EN' };
+---
+
+<button class="language-button" type="button" popovertarget="languages">
+  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="8.5"></circle><path d="M3.5 12h17M12 3.5c5 5.5 5 11.5 0 17-5-5.5-5-11.5 0-17z"></path>
+  </svg>
+  <span aria-hidden="true">{SHORT[lang]}</span>
+  <span class="visually-hidden">{messages[lang].pair(messages[lang].language, LANG_NAMES[lang])}</span>
+</button>
+<ul class="languages" id="languages" popover>
+  {
+    LANGS.map((other) => (
+      <li>
+        <a href={`/${other}${path}`} lang={other} hreflang={other} aria-current={other === lang ? 'true' : undefined}>
+          {LANG_NAMES[other]}
+        </a>
+      </li>
+    ))
+  }
+</ul>
+<script>
+  import '../scripts/language-menu';
+</script>
