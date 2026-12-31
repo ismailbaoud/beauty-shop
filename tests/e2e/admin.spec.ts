@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test, type APIRequestContext, type Page } from '@playwright/test';
 import { readFileSync } from 'node:fs';
 import { parseEnv } from 'node:util';
 import { TEST_SETTINGS } from './prepare';
@@ -141,6 +141,27 @@ test('locks out after five wrong passwords', async ({ page }) => {
     expect((await answer).status()).toBe(attempt < 5 ? 401 : 429);
     await expect(page.getByRole('alert')).toContainText(message);
   }
+});
+
+/** How the shop answers a wrong password sent from each of these addresses at the same moment. */
+const guessFrom = async (request: APIRequestContext, baseURL: string, ips: readonly string[]): Promise<number[]> => {
+  const answers = await Promise.all(
+    ips.map((ip, i) =>
+      request.post('/api/admin/login', { headers: { Origin: baseURL, 'cf-connecting-ip': ip }, data: { password: `guess-${i}` } }),
+    ),
+  );
+  return answers.map((answer) => answer.status()).sort();
+};
+const FIVE_TRIES = [...Array(5).fill(401), ...Array(15).fill(429)];
+
+test('twenty guesses at the same moment still get only five tries', async ({ request, baseURL }) => {
+  expect(await guessFrom(request, baseURL!, Array(20).fill(madeUpIp()))).toEqual(FIVE_TRIES);
+});
+
+test('changing address inside one home or phone connection gives no extra tries', async ({ request, baseURL }) => {
+  const network = `2001:db8:${Math.floor(Math.random() * 65535).toString(16)}:${Math.floor(Math.random() * 65535).toString(16)}`;
+  const ips = Array.from({ length: 20 }, (_, i) => `${network}:${(i + 1).toString(16)}::${i + 1}`);
+  expect(await guessFrom(request, baseURL!, ips)).toEqual(FIVE_TRIES);
 });
 
 test('two products with the same name get their own pages', async ({ page, baseURL }) => {

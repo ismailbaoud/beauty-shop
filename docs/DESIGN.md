@@ -148,8 +148,9 @@ URLs), sold_out, created_at, updated_at.
 Until it is saved, the shop uses the starting values in `src/config/shop.ts`, and the bag
 says that orders open soon instead of linking to a missing number.
 
-`login_attempts`: ip, count, window_start. Five wrong passwords lock that address
-out for 15 minutes.
+`login_attempts`: ip, count, window_start. Five wrong passwords lock that connection
+out for 15 minutes. A try is counted before its password is checked, so guesses sent at
+the same moment do not slip past. All IPv6 addresses of one connection count as one.
 
 The bag lives in the browser. When it opens, prices and stock are checked against
 the DB, so an old bag cannot send an old price.
