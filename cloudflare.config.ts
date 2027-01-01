@@ -10,9 +10,11 @@ export default defineConfig({
     name: 'beauty-shop',
     compatibilityDate: '2026-12-01',
     workersDev: true,
+    // Each published version keeps the passwords it was published with, so old ones must stay closed.
+    previewUrls: false,
     observability: { enabled: true },
     env: {
-      DB: bindings.d1({ id: DATABASE_ID, name: 'beauty-shop' }),
+      DB: bindings.d1({ id: DATABASE_ID }),
       PHOTOS: bindings.kv({ id: PHOTOS_ID }),
       ADMIN_PASSWORD: bindings.secret(),
       SESSION_SECRET: bindings.secret(),
