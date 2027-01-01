@@ -46,35 +46,46 @@ The server keeps running in the background; stop it with `npx astro dev stop`.
 ## Put it online
 
 The database and photo storage already exist in the owner's Cloudflare account. Their IDs are
-in [cloudflare.config.ts](cloudflare.config.ts), and the passwords are in `.secrets`.
+in [cloudflare.config.ts](cloudflare.config.ts).
 
-Sign in once on each computer you publish from:
+The live shop is linked to this repository on GitHub. After changing the code, commit it and push
+it to `main`:
+
+```bash
+git push
+```
+
+Cloudflare then builds and publishes the shop by itself. A green tick next to the commit on GitHub
+means it is live. A red cross leads to the log of what went wrong, and the shop stays as it was.
+
+Cloudflare's access key for this is called "beauty-shop-m build token". Don't delete it, or
+publishing from GitHub stops.
+
+Products, photos and settings saved at `/admin` appear at once, with no deploy.
+
+### Passwords
+
+GitHub never holds the passwords. To change the admin password, open the shop in
+[Cloudflare's dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages), go to
+**Settings → Variables and Secrets**, edit `ADMIN_PASSWORD` and deploy. It works at once, and later
+publishes keep it.
+
+Put the same password in `.secrets` on your computer. Publishing with that file replaces the
+password that is online. Keep the file private. Git already ignores it.
+
+### Database changes
+
+These go online from your own computer. Sign in there once:
 
 ```bash
 npx cf auth login
 ```
 
-After changing the code, publish it:
-
-```bash
-npm run deploy
-```
-
-Products, photos and settings saved at `/admin` appear at once, with no deploy.
-
-To publish a new password, change it in `.secrets` and run:
-
-```bash
-npm run deploy -- --secrets-file .secrets
-```
-
-After adding a file to `db/migrations`, update the live database before you deploy:
+After adding a file to `db/migrations`, update the live database before you push:
 
 ```bash
 npm run db:online
 ```
-
-Keep `.secrets` private. Git already ignores it.
 
 ### In another Cloudflare account
 
@@ -90,6 +101,10 @@ Keep `.secrets` private. Git already ignores it.
    ```
 
 5. Run `npm run deploy -- --secrets-file .secrets`. It prints the shop's address.
+6. To publish from GitHub, open the shop in Cloudflare's dashboard and connect this repository under
+   **Settings → Builds**. Don't import the repository as a new project: that makes a second shop
+   without passwords. Use `npx cf build` as the build command and `npx cf deploy --prebuilt` as the
+   deploy command. Turn preview builds off, because they would use the live products.
 
 ## Free limits
 
@@ -114,8 +129,8 @@ about 3,000. When it is full, new uploads fail until you delete some products.
 - Customers can edit the message before sending it, so check prices before you confirm.
 - Prices in a bag are checked against the shop each time the bag opens.
 - Five wrong passwords block sign-in from that connection for 15 minutes.
-- To change the password, edit `.secrets` and deploy with it again. To sign out every device,
-  change `SESSION_SECRET` too.
+- A new password does not sign out devices that are already signed in. They stay signed in for up to
+  seven days. To sign them all out, change `SESSION_SECRET` in the same place as the password.
 
 ## Checks
 
